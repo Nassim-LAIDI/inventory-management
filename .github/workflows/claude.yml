@@ -35,5 +35,5 @@ jobs:
       - name: Run Claude Code
         uses: anthropics/claude-code-action@v1
         with:
-          # Secret is configured in the repo settings, never committed (repo is public).
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Token comes from `claude setup-token`, stored as a repo secret (never committed; repo is public).
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
