@@ -87,7 +87,7 @@ const close = () => {
 
 const formatDate = (dateString) => {
   const date = new Date(dateString)
-  const locale = currentLocale.value === 'ja' ? 'ja-JP' : 'en-US'
+  const locale = ({ ja: 'ja-JP', fr: 'fr-FR' })[currentLocale.value] || 'en-US'
   return date.toLocaleDateString(locale, {
     year: 'numeric',
     month: 'long',

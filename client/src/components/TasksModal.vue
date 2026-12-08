@@ -178,14 +178,23 @@ export default {
       const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24))
 
       const isJapanese = currentLocale.value === 'ja'
+      const isFrench = currentLocale.value === 'fr'
+      const frenchRelative = (d) => {
+        if (d === 0) return "aujourd'hui"
+        if (d === 1) return 'demain'
+        if (d === -1) return 'hier'
+        if (d < 0) return `il y a ${Math.abs(d)} jours`
+        return `dans ${d} jours`
+      }
 
+      if (isFrench && diffDays < 7) return frenchRelative(diffDays)
       if (diffDays === 0) return isJapanese ? '今日' : 'today'
       if (diffDays === 1) return isJapanese ? '明日' : 'tomorrow'
       if (diffDays === -1) return isJapanese ? '昨日' : 'yesterday'
       if (diffDays < 0) return isJapanese ? `${Math.abs(diffDays)}日前` : `${Math.abs(diffDays)} days ago`
       if (diffDays < 7) return isJapanese ? `${diffDays}日後` : `in ${diffDays} days`
 
-      const locale = isJapanese ? 'ja-JP' : 'en-US'
+      const locale = ({ ja: 'ja-JP', fr: 'fr-FR' })[currentLocale.value] || 'en-US'
       return date.toLocaleDateString(locale, {
         month: 'short',
         day: 'numeric',
@@ -211,6 +220,14 @@ export default {
 
     const getStatusText = (dueDate, status) => {
       const isJapanese = currentLocale.value === 'ja'
+
+      if (currentLocale.value === 'fr') {
+        if (status === 'completed') return 'Terminée'
+        const cls = getStatusClass(dueDate, status)
+        if (cls === 'overdue') return 'En retard'
+        if (cls === 'urgent') return 'Bientôt due'
+        return 'À venir'
+      }
 
       if (status === 'completed') return isJapanese ? '完了' : 'Completed'
 
