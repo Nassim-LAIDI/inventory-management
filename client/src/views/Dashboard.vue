@@ -635,7 +635,7 @@ export default {
     const formatDate = (dateString) => {
       if (!dateString) return '-'
       const { currentLocale } = useI18n()
-      const locale = currentLocale.value === 'ja' ? 'ja-JP' : 'en-US'
+      const locale = ({ ja: 'ja-JP', fr: 'fr-FR' })[currentLocale.value] || 'en-US'
       const date = new Date(dateString)
       return date.toLocaleDateString(locale, { month: 'short', day: 'numeric', year: 'numeric' })
     }

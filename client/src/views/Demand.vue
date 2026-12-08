@@ -204,6 +204,18 @@ export default {
           .replace('Q3', '第3四半期')
           .replace('Q4', '第4四半期')
       }
+      if (currentLocale.value === 'fr') {
+        return period
+          .replace(/Next\s+/i, 'Prochains ')
+          .replace(/\s+months/i, ' mois')
+          .replace(/\s+month/i, ' mois')
+          .replace(/\s+days/i, ' jours')
+          .replace(/\s+day/i, ' jour')
+          .replace('Q1', 'T1')
+          .replace('Q2', 'T2')
+          .replace('Q3', 'T3')
+          .replace('Q4', 'T4')
+      }
       return period
     }
 
